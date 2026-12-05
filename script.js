@@ -1,6 +1,3 @@
-// script.js - all the JavaScript for the website
-
-// ---------- 1. DATA ----------
 // List of books (status is Finished, Reading or Want to read)
 const defaultBooks = [
   { title: "Harry Potter and the Philosopher's Stone",     author: "J.K. Rowling", genre: "Fantasy", pages: 223, status: "Finished" },
@@ -12,7 +9,7 @@ const defaultBooks = [
   { title: "Harry Potter and the Deathly Hallows",         author: "J.K. Rowling", genre: "Fantasy", pages: 607, status: "Want to read" }
 ];
 
-// Load the book list from the browser (or use the default list the first time)
+// Load the book list from the browser 
 function loadBooks() {
   const saved = localStorage.getItem("readerBooks");
   if (saved) return JSON.parse(saved);
@@ -26,7 +23,7 @@ function saveBooks() {
 
 let books = loadBooks();
 
-// Reading log: each time I read a book
+// Reading log
 const readingLog = [
   { date: "2026-07-03", book: "Harry Potter and the Philosopher's Stone", pages: 90, minutes: 100 },
   { date: "2026-07-17", book: "Harry Potter and the Philosopher's Stone", pages: 133, minutes: 140 },
@@ -47,11 +44,11 @@ const readingLog = [
 const monthShort = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthNumber = ["07", "08", "09", "10", "11", "12"];
 
-// ---------- 2. LOGIN / REGISTER / LOGOUT ----------
+// --- 2. LOGIN / REGISTER / LOGOUT ---
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
-// Show the register form, hide the login form (and the opposite)
+// Show the register form, hide the login form 
 function showRegister() {
   loginForm.classList.add("d-none");
   registerForm.classList.remove("d-none");
@@ -68,7 +65,7 @@ if (loginForm) {
     const pass = document.getElementById("password").value;
     const error = document.getElementById("loginError");
 
-    // Hardcoded account
+    // account
     let valid = (user === "admin" && pass === "1234");
 
     // Accounts made on the register form (kept in the browser)
@@ -120,7 +117,7 @@ function logout() {
   window.location.href = "index.html";
 }
 
-// ---------- 3. HELPER FUNCTIONS ----------
+// --- 3. HELPER FUNCTIONS ---
 // Add up all numbers in a list
 function sumOf(list) {
   let total = 0;
@@ -128,7 +125,7 @@ function sumOf(list) {
   return total;
 }
 
-// ---------- 4. BOOKS PAGE (CRUD) ----------
+// --- 4. BOOKS PAGE (CRUD) ---
 // READ: show the books in the table
 function loadBookTable() {
   const body = document.getElementById("bookBody");
