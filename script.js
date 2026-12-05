@@ -3,47 +3,44 @@
 // ---------- 1. DATA ----------
 // List of books (status is Finished, Reading or Want to read)
 const defaultBooks = [
-  { title: "Atomic Habits",                  author: "James Clear",     genre: "Self-help",  pages: 320, status: "Finished" },
-  { title: "Laskar Pelangi",                 author: "Andrea Hirata",   genre: "Novel",      pages: 529, status: "Finished" },
-  { title: "The Alchemist",                  author: "Paulo Coelho",    genre: "Fiction",    pages: 197, status: "Finished" },
-  { title: "Rich Dad Poor Dad",              author: "Robert Kiyosaki", genre: "Finance",    pages: 336, status: "Finished" },
-  { title: "Salina",                         author: "A. Samad Said",   genre: "Novel",      pages: 468, status: "Reading" },
-  { title: "Deep Work",                      author: "Cal Newport",     genre: "Self-help",  pages: 304, status: "Reading" },
-  { title: "Sapiens",                        author: "Yuval Harari",    genre: "History",    pages: 443, status: "Want to read" },
-  { title: "Thinking, Fast and Slow",        author: "Daniel Kahneman", genre: "Psychology", pages: 499, status: "Want to read" },
-  { title: "1984",                           author: "George Orwell",   genre: "Fiction",    pages: 328, status: "Want to read" },
-  { title: "Harry Potter and the Philosopher's Stone", author: "J.K. Rowling", genre: "Fantasy", pages: 223, status: "Finished" }
+  { title: "Harry Potter and the Philosopher's Stone",     author: "J.K. Rowling", genre: "Fantasy", pages: 223, status: "Finished" },
+  { title: "Harry Potter and the Chamber of Secrets",      author: "J.K. Rowling", genre: "Fantasy", pages: 251, status: "Finished" },
+  { title: "Harry Potter and the Prisoner of Azkaban",     author: "J.K. Rowling", genre: "Fantasy", pages: 317, status: "Finished" },
+  { title: "Harry Potter and the Goblet of Fire",          author: "J.K. Rowling", genre: "Fantasy", pages: 636, status: "Finished" },
+  { title: "Harry Potter and the Order of the Phoenix",    author: "J.K. Rowling", genre: "Fantasy", pages: 766, status: "Reading" },
+  { title: "Harry Potter and the Half-Blood Prince",       author: "J.K. Rowling", genre: "Fantasy", pages: 607, status: "Want to read" },
+  { title: "Harry Potter and the Deathly Hallows",         author: "J.K. Rowling", genre: "Fantasy", pages: 607, status: "Want to read" }
 ];
 
 // Load the book list from the browser (or use the default list the first time)
 function loadBooks() {
-  const saved = localStorage.getItem("books");
+  const saved = localStorage.getItem("readerBooks");
   if (saved) return JSON.parse(saved);
   return defaultBooks;
 }
 
 // Save the book list in the browser
 function saveBooks() {
-  localStorage.setItem("books", JSON.stringify(books));
+  localStorage.setItem("readerBooks", JSON.stringify(books));
 }
 
 let books = loadBooks();
 
 // Reading log: each time I read a book
 const readingLog = [
-  { date: "2026-07-03", book: "Atomic Habits",     pages: 60,  minutes: 70 },
-  { date: "2026-07-17", book: "Atomic Habits",     pages: 90,  minutes: 100 },
-  { date: "2026-08-05", book: "The Alchemist",     pages: 80,  minutes: 85 },
-  { date: "2026-08-21", book: "Laskar Pelangi",    pages: 120, minutes: 150 },
-  { date: "2026-09-09", book: "Laskar Pelangi",    pages: 150, minutes: 180 },
-  { date: "2026-09-25", book: "Rich Dad Poor Dad", pages: 70,  minutes: 75 },
-  { date: "2026-10-04", book: "Rich Dad Poor Dad", pages: 110, minutes: 120 },
-  { date: "2026-10-19", book: "Harry Potter and the Philosopher's Stone", pages: 130, minutes: 140 },
-  { date: "2026-11-02", book: "Salina",            pages: 100, minutes: 130 },
-  { date: "2026-11-16", book: "Salina",            pages: 140, minutes: 165 },
-  { date: "2026-11-28", book: "Deep Work",         pages: 60,  minutes: 80 },
-  { date: "2026-12-01", book: "Deep Work",         pages: 90,  minutes: 95 },
-  { date: "2026-12-05", book: "Salina",            pages: 75,  minutes: 90 }
+  { date: "2026-07-03", book: "Harry Potter and the Philosopher's Stone", pages: 90, minutes: 100 },
+  { date: "2026-07-17", book: "Harry Potter and the Philosopher's Stone", pages: 133, minutes: 140 },
+  { date: "2026-08-05", book: "Harry Potter and the Chamber of Secrets", pages: 120, minutes: 130 },
+  { date: "2026-08-21", book: "Harry Potter and the Chamber of Secrets", pages: 131, minutes: 140 },
+  { date: "2026-09-09", book: "Harry Potter and the Prisoner of Azkaban", pages: 150, minutes: 160 },
+  { date: "2026-09-25", book: "Harry Potter and the Prisoner of Azkaban", pages: 167, minutes: 175 },
+  { date: "2026-10-04", book: "Harry Potter and the Goblet of Fire", pages: 200, minutes: 220 },
+  { date: "2026-10-19", book: "Harry Potter and the Goblet of Fire", pages: 250, minutes: 270 },
+  { date: "2026-11-02", book: "Harry Potter and the Goblet of Fire", pages: 186, minutes: 200 },
+  { date: "2026-11-16", book: "Harry Potter and the Order of the Phoenix", pages: 220, minutes: 250 },
+  { date: "2026-11-28", book: "Harry Potter and the Order of the Phoenix", pages: 180, minutes: 200 },
+  { date: "2026-12-01", book: "Harry Potter and the Order of the Phoenix", pages: 150, minutes: 170 },
+  { date: "2026-12-05", book: "Harry Potter and the Order of the Phoenix", pages: 90, minutes: 100 }
 ];
 
 // Month names used by the chart
