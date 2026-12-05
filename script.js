@@ -2,7 +2,7 @@
 
 // ---------- 1. DATA ----------
 // List of books (status is Finished, Reading or Want to read)
-const books = [
+const defaultBooks = [
   { title: "Atomic Habits",                  author: "James Clear",     genre: "Self-help",  pages: 320, status: "Finished" },
   { title: "Laskar Pelangi",                 author: "Andrea Hirata",   genre: "Novel",      pages: 529, status: "Finished" },
   { title: "The Alchemist",                  author: "Paulo Coelho",    genre: "Fiction",    pages: 197, status: "Finished" },
@@ -14,6 +14,20 @@ const books = [
   { title: "1984",                           author: "George Orwell",   genre: "Fiction",    pages: 328, status: "Want to read" },
   { title: "Harry Potter and the Philosopher's Stone", author: "J.K. Rowling", genre: "Fantasy", pages: 223, status: "Finished" }
 ];
+
+// Load the book list from the browser (or use the default list the first time)
+function loadBooks() {
+  const saved = localStorage.getItem("books");
+  if (saved) return JSON.parse(saved);
+  return defaultBooks;
+}
+
+// Save the book list in the browser
+function saveBooks() {
+  localStorage.setItem("books", JSON.stringify(books));
+}
+
+let books = loadBooks();
 
 // Reading log: each time I read a book
 const readingLog = [
@@ -117,22 +131,65 @@ function sumOf(list) {
   return total;
 }
 
-// ---------- 4. BOOKS PAGE ----------
+// ---------- 4. BOOKS PAGE (CRUD) ----------
+// READ: show the books in the table
 function loadBookTable() {
   const body = document.getElementById("bookBody");
   const filter = document.getElementById("statusFilter").value;
+  const statuses = ["Finished", "Reading", "Want to read"];
   let html = "";
   let count = 0;
   for (let i = 0; i < books.length; i++) {
     const b = books[i];
     if (filter === "All" || b.status === filter) {
+      // Dropdown to change the status of this book
+      let options = "";
+      for (let j = 0; j < statuses.length; j++) {
+        const selected = (statuses[j] === b.status) ? " selected" : "";
+        options += "<option" + selected + ">" + statuses[j] + "</option>";
+      }
       html += "<tr><td>" + b.title + "</td><td>" + b.author + "</td><td>" +
-              b.genre + "</td><td>" + b.pages + "</td><td>" + b.status + "</td></tr>";
+              b.genre + "</td><td>" + b.pages + "</td>" +
+              "<td><select class='form-select form-select-sm' onchange='changeStatus(" + i + ", this.value)'>" +
+              options + "</select></td>" +
+              "<td><button class='btn btn-outline-danger btn-sm' onclick='deleteBook(" + i + ")'>Delete</button></td></tr>";
       count++;
     }
   }
   body.innerHTML = html;
   document.getElementById("bookCount").textContent = count;
+}
+
+// CREATE: add a new book from the form
+function addBook(e) {
+  e.preventDefault();
+  const book = {
+    title: document.getElementById("newTitle").value.trim(),
+    author: document.getElementById("newAuthor").value.trim(),
+    genre: document.getElementById("newGenre").value.trim(),
+    pages: Number(document.getElementById("newPages").value),
+    status: document.getElementById("newStatus").value
+  };
+  books.push(book);
+  saveBooks();
+  document.getElementById("addForm").reset();
+  loadBookTable();
+}
+
+// UPDATE: change the status of a book
+function changeStatus(index, newStatus) {
+  books[index].status = newStatus;
+  saveBooks();
+  loadBookTable();
+}
+
+// DELETE: remove a book from the list
+function deleteBook(index) {
+  if (confirm("Delete \"" + books[index].title + "\" from your list?")) {
+    books.splice(index, 1);
+    saveBooks();
+    loadBookTable();
+  }
 }
 
 // ---------- 5. READING LOG PAGE ----------

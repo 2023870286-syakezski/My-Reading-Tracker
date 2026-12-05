@@ -31,6 +31,25 @@
     <h3>My books</h3>
     <p class="text-muted">All the books in my list.</p>
 
+    <!-- Form to add a new book -->
+    <form id="addForm" class="panel mb-4" onsubmit="addBook(event)">
+      <h6>Add a new book</h6>
+      <div class="row g-2">
+        <div class="col-md-3"><input type="text" id="newTitle" class="form-control" placeholder="Title" required></div>
+        <div class="col-md-3"><input type="text" id="newAuthor" class="form-control" placeholder="Author" required></div>
+        <div class="col-md-2"><input type="text" id="newGenre" class="form-control" placeholder="Genre" required></div>
+        <div class="col-md-1"><input type="number" id="newPages" class="form-control" placeholder="Pages" min="1" required></div>
+        <div class="col-md-2">
+          <select id="newStatus" class="form-select">
+            <option>Want to read</option>
+            <option>Reading</option>
+            <option>Finished</option>
+          </select>
+        </div>
+        <div class="col-md-1"><button type="submit" class="btn btn-success w-100">Add</button></div>
+      </div>
+    </form>
+
     <div class="mb-3" style="max-width: 250px;">
       <label for="statusFilter" class="form-label">Show status</label>
       <select id="statusFilter" class="form-select" onchange="loadBookTable()">
@@ -44,11 +63,11 @@
     <div class="panel table-responsive">
       <table class="table table-striped mb-0">
         <thead>
-          <tr><th>Title</th><th>Author</th><th>Genre</th><th>Pages</th><th>Status</th></tr>
+          <tr><th>Title</th><th>Author</th><th>Genre</th><th>Pages</th><th>Status</th><th>Action</th></tr>
         </thead>
         <tbody id="bookBody"></tbody>
         <tfoot>
-          <tr><th colspan="4">Books shown</th><th id="bookCount"></th></tr>
+          <tr><th colspan="4">Books shown</th><th id="bookCount"></th><th></th></tr>
         </tfoot>
       </table>
     </div>
