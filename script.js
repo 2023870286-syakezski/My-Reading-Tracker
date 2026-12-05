@@ -1,3 +1,6 @@
+// script.js - all the JavaScript for the website
+
+// ---------- 1. DATA ----------
 // List of books (status is Finished, Reading or Want to read)
 const defaultBooks = [
   { title: "Harry Potter and the Philosopher's Stone",     author: "J.K. Rowling", genre: "Fantasy", pages: 223, status: "Finished" },
@@ -9,7 +12,7 @@ const defaultBooks = [
   { title: "Harry Potter and the Deathly Hallows",         author: "J.K. Rowling", genre: "Fantasy", pages: 607, status: "Want to read" }
 ];
 
-// Load the book list from the browser 
+// Load the book list from the browser (or use the default list the first time)
 function loadBooks() {
   const saved = localStorage.getItem("readerBooks");
   if (saved) return JSON.parse(saved);
@@ -23,8 +26,8 @@ function saveBooks() {
 
 let books = loadBooks();
 
-// Reading log
-const readingLog = [
+// Reading log: each time I read a book
+const defaultLog = [
   { date: "2026-07-03", book: "Harry Potter and the Philosopher's Stone", pages: 90, minutes: 100 },
   { date: "2026-07-17", book: "Harry Potter and the Philosopher's Stone", pages: 133, minutes: 140 },
   { date: "2026-08-05", book: "Harry Potter and the Chamber of Secrets", pages: 120, minutes: 130 },
@@ -40,15 +43,29 @@ const readingLog = [
   { date: "2026-12-05", book: "Harry Potter and the Order of the Phoenix", pages: 90, minutes: 100 }
 ];
 
+// Load the reading log from the browser (or use the default log the first time)
+function loadLog() {
+  const saved = localStorage.getItem("readerLog");
+  if (saved) return JSON.parse(saved);
+  return defaultLog;
+}
+
+// Save the reading log in the browser
+function saveLog() {
+  localStorage.setItem("readerLog", JSON.stringify(readingLog));
+}
+
+let readingLog = loadLog();
+
 // Month names used by the chart
 const monthShort = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthNumber = ["07", "08", "09", "10", "11", "12"];
 
-// --- 2. LOGIN / REGISTER / LOGOUT ---
+// ---------- 2. LOGIN / REGISTER / LOGOUT ----------
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
-// Show the register form, hide the login form 
+// Show the register form, hide the login form (and the opposite)
 function showRegister() {
   loginForm.classList.add("d-none");
   registerForm.classList.remove("d-none");
@@ -65,7 +82,7 @@ if (loginForm) {
     const pass = document.getElementById("password").value;
     const error = document.getElementById("loginError");
 
-    // account
+    // Hardcoded account
     let valid = (user === "admin" && pass === "1234");
 
     // Accounts made on the register form (kept in the browser)
@@ -117,7 +134,7 @@ function logout() {
   window.location.href = "index.html";
 }
 
-// --- 3. HELPER FUNCTIONS ---
+// ---------- 3. HELPER FUNCTIONS ----------
 // Add up all numbers in a list
 function sumOf(list) {
   let total = 0;
@@ -125,7 +142,7 @@ function sumOf(list) {
   return total;
 }
 
-// --- 4. BOOKS PAGE (CRUD) ---
+// ---------- 4. BOOKS PAGE (CRUD) ----------
 // READ: show the books in the table
 function loadBookTable() {
   const body = document.getElementById("bookBody");
@@ -187,19 +204,55 @@ function deleteBook(index) {
 }
 
 // ---------- 5. READING LOG PAGE ----------
+// Put all book titles into the dropdown of the form
+function fillBookDropdown() {
+  let html = "";
+  for (let i = 0; i < books.length; i++) {
+    html += "<option>" + books[i].title + "</option>";
+  }
+  document.getElementById("logBook").innerHTML = html;
+}
+
+// READ: show the reading log in the table
 function loadLogTable() {
   const body = document.getElementById("logBody");
   let html = "";
   for (let i = 0; i < readingLog.length; i++) {
     const r = readingLog[i];
     html += "<tr><td>" + r.date + "</td><td>" + r.book + "</td><td>" +
-            r.pages + "</td><td>" + r.minutes + "</td></tr>";
+            r.pages + "</td><td>" + r.minutes + "</td>" +
+            "<td><button class='btn btn-outline-danger btn-sm' onclick='deleteLog(" + i + ")'>Delete</button></td></tr>";
   }
   body.innerHTML = html;
   document.getElementById("logPages").textContent =
     sumOf(readingLog.map(function (r) { return r.pages; }));
   document.getElementById("logMinutes").textContent =
     sumOf(readingLog.map(function (r) { return r.minutes; }));
+}
+
+// CREATE: add a new reading record
+function addLog(e) {
+  e.preventDefault();
+  readingLog.push({
+    date: document.getElementById("logDate").value,
+    book: document.getElementById("logBook").value,
+    pages: Number(document.getElementById("logPagesInput").value),
+    minutes: Number(document.getElementById("logMinutesInput").value)
+  });
+  // Keep the newest dates at the bottom
+  readingLog.sort(function (a, b) { return a.date.localeCompare(b.date); });
+  saveLog();
+  document.getElementById("logForm").reset();
+  loadLogTable();
+}
+
+// DELETE: remove a reading record
+function deleteLog(index) {
+  if (confirm("Delete this reading record?")) {
+    readingLog.splice(index, 1);
+    saveLog();
+    loadLogTable();
+  }
 }
 
 // ---------- 6. DASHBOARD ----------
