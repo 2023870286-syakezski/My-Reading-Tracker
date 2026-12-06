@@ -204,13 +204,13 @@ function deleteBook(index) {
 }
 
 // ---------- 5. READING LOG PAGE ----------
-// Put all book titles into the dropdown of the form
+// Put all book titles into the suggestion list of the form (you can still type any title)
 function fillBookDropdown() {
   let html = "";
   for (let i = 0; i < books.length; i++) {
     html += "<option>" + books[i].title + "</option>";
   }
-  document.getElementById("logBook").innerHTML = html;
+  document.getElementById("bookList").innerHTML = html;
 }
 
 // READ: show the reading log in the table
@@ -235,7 +235,7 @@ function addLog(e) {
   e.preventDefault();
   readingLog.push({
     date: document.getElementById("logDate").value,
-    book: document.getElementById("logBook").value,
+    book: document.getElementById("logBook").value.trim(),
     pages: Number(document.getElementById("logPagesInput").value),
     minutes: Number(document.getElementById("logMinutesInput").value)
   });

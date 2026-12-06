@@ -36,7 +36,8 @@
       <h6>Add a reading record</h6>
       <div class="row g-2">
         <div class="col-md-3"><input type="date" id="logDate" class="form-control" min="2026-07-01" max="2026-12-31" required></div>
-        <div class="col-md-4"><select id="logBook" class="form-select"></select></div>
+        <div class="col-md-4"><input type="text" id="logBook" class="form-control" list="bookList" placeholder="Book title (type or choose)" required>
+          <datalist id="bookList"></datalist></div>
         <div class="col-md-2"><input type="number" id="logPagesInput" class="form-control" placeholder="Pages" min="1" required></div>
         <div class="col-md-2"><input type="number" id="logMinutesInput" class="form-control" placeholder="Minutes" min="1" required></div>
         <div class="col-md-1"><button type="submit" class="btn btn-success w-100">Add</button></div>
